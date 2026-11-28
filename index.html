@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdulellah Omeroglu | Siber Güvenlik & İHA Sistemleri</title>
+  <meta name="description" content="Abdulellah Omeroglu — KTÜ Yazılım Mühendisliği 2. Sınıf Öğrencisi. Siber Güvenlik (Bug Bounty), TEKNOFEST Döner Kanat İHA Yazılım Kısım Kaptanı ve Havacılıkta Yapay Zeka Takım Kaptanı." />
+
+  <!-- Google Fonts: Inter (Single clean corporate font family) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#060b16',
+            card: '#0d1526',
+            cardHover: '#111c32',
+            borderSlate: '#1e293b',
+            ink: '#f8fafc',
+            muted: '#94a3b8',
+            skyAccent: '#38bdf8',
+            amberAccent: '#f59e0b',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-navy text-ink font-sans antialiased selection:bg-skyAccent/20 selection:text-ink overflow-x-hidden">
+
+  <!-- =========================================================
+       1. TOP NAVBAR (STICKY, MINIMAL, BILINGUAL TOGGLE)
+  ========================================================= -->
+  <header class="sticky top-0 z-40 bg-navy/90 backdrop-blur-md border-b border-borderSlate">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Text -->
+      <a href="#top" class="text-base sm:text-lg font-bold tracking-tight text-ink hover:text-skyAccent transition-colors">
+        Abdulellah Omeroglu
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-muted" aria-label="Primary Navigation">
+        <a href="#hakkimda" data-i18n="nav_about" class="px-3 py-2 rounded-lg hover:text-ink hover:bg-card transition-colors">Hakkımda</a>
+        <a href="#uzmanlik" data-i18n="nav_expertise" class="px-3 py-2 rounded-lg hover:text-ink hover:bg-card transition-colors">Uzmanlık</a>
+        <a href="#projeler" data-i18n="nav_projects" class="px-3 py-2 rounded-lg hover:text-ink hover:bg-card transition-colors">Projeler</a>
+        <a href="#makale" data-i18n="nav_article" class="px-3 py-2 rounded-lg hover:text-ink hover:bg-card transition-colors">Makale</a>
+        <a href="#gorevler" data-i18n="nav_roles" class="px-3 py-2 rounded-lg hover:text-ink hover:bg-card transition-colors">Görevler</a>
+        <a href="#iletisim" data-i18n="nav_contact" class="px-3 py-2 rounded-lg hover:text-ink hover:bg-card transition-colors">İletişim</a>
+      </nav>
+
+      <!-- Right Actions: Language Toggle & Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <button
+          id="lang-toggle-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-card border border-borderSlate text-skyAccent hover:border-skyAccent/60 hover:bg-cardHover transition-colors cursor-pointer"
+          aria-label="Switch Language / Dil Değiştir"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span id="lang-toggle-label">For English</span>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden p-2 rounded-lg bg-card border border-borderSlate text-muted hover:text-ink hover:border-slate-600 transition-colors cursor-pointer"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-borderSlate bg-navy">
+      <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col gap-1 text-sm font-medium text-muted">
+        <a href="#hakkimda" data-i18n="nav_about" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-card hover:text-ink transition-colors">Hakkımda</a>
+        <a href="#uzmanlik" data-i18n="nav_expertise" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-card hover:text-ink transition-colors">Uzmanlık</a>
+        <a href="#projeler" data-i18n="nav_projects" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-card hover:text-ink transition-colors">Projeler</a>
+        <a href="#makale" data-i18n="nav_article" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-card hover:text-ink transition-colors">Makale</a>
+        <a href="#gorevler" data-i18n="nav_roles" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-card hover:text-ink transition-colors">Görevler</a>
+        <a href="#iletisim" data-i18n="nav_contact" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-card hover:text-ink transition-colors">İletişim</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN PORTFOLIO CONTENT
+  ========================================================= -->
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16 sm:space-y-20">
+
+    <!-- =========================================================
+         2. HERO & ABOUT SECTION
+    ========================================================= -->
+    <section id="hakkimda" class="scroll-mt-24">
+      <div class="rounded-2xl bg-card border border-borderSlate p-7 sm:p-10 lg:p-12">
+        <!-- Subtle Pill Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy border border-borderSlate text-xs sm:text-sm font-medium text-skyAccent mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-skyAccent"></span>
+          <span data-i18n="hero_badge">KTÜ Yazılım Mühendisliği — 2. Sınıf</span>
+        </div>
+
+        <!-- Main Title -->
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight leading-tight">
+          Abdulellah Omeroglu
+        </h1>
+
+        <!-- Subtitle -->
+        <p data-i18n="hero_subtitle" class="mt-3 text-lg sm:text-2xl font-semibold text-skyAccent leading-snug">
+          Siber Güvenlik &amp; İnsansız Hava Aracı Sistemleri
+        </p>
+
+        <!-- CV-Ready Bio Paragraph -->
+        <p data-i18n="hero_bio" class="mt-5 text-sm sm:text-base text-muted leading-relaxed max-w-3xl">
+          Karadeniz Teknik Üniversitesi (KTÜ) Yazılım Mühendisliği 2. sınıf öğrencisiyim. Siber güvenlik alanında aktif olarak <strong class="text-ink font-semibold">Bug Bounty</strong> zafiyet araştırmaları yürütüyorum. Aynı zamanda TEKNOFEST İnsansız Hava Araçları kategorisinde <strong class="text-ink font-semibold">Döner Kanat İHA Yazılım Kısım Kaptanı</strong> ve <strong class="text-ink font-semibold">Havacılıkta Yapay Zeka Takım Kaptanı</strong> olarak otonom yazılım geliştirme ve takım yönetimi çalışmalarımı sürdürüyorum.
+        </p>
+
+        <!-- Clean Summary Highlights Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mt-8 pt-7 border-t border-borderSlate">
+          <div class="rounded-xl bg-navy border border-borderSlate px-4 py-3.5">
+            <div data-i18n="hl1_kicker" class="text-xs font-medium text-skyAccent">Siber Güvenlik</div>
+            <div data-i18n="hl1_title" class="text-sm font-semibold text-ink mt-1">Bug Bounty Araştırmacısı</div>
+          </div>
+
+          <div class="rounded-xl bg-navy border border-borderSlate px-4 py-3.5">
+            <div data-i18n="hl2_kicker" class="text-xs font-medium text-amberAccent">TEKNOFEST İHA</div>
+            <div data-i18n="hl2_title" class="text-sm font-semibold text-ink mt-1">Döner Kanat İHA Yazılım Kısım Kaptanı</div>
+          </div>
+
+          <div class="rounded-xl bg-navy border border-borderSlate px-4 py-3.5">
+            <div data-i18n="hl3_kicker" class="text-xs font-medium text-amberAccent">TEKNOFEST Yapay Zeka</div>
+            <div data-i18n="hl3_title" class="text-sm font-semibold text-ink mt-1">Havacılıkta Yapay Zeka Takım Kaptanı</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. EXPERTISE & FOCUS AREAS (UZMANLIK & İLGİ ALANLARI)
+    ========================================================= -->
+    <section id="uzmanlik" class="scroll-mt-24">
+      <div class="flex items-center gap-2.5 pb-3.5 border-b border-borderSlate mb-6">
+        <svg class="w-5 h-5 text-skyAccent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="16 18 22 12 16 6" />
+          <polyline points="8 6 2 12 8 18" />
+        </svg>
+        <h2 data-i18n="expertise_heading" class="text-xl sm:text-2xl font-bold text-ink tracking-tight">Uzmanlık &amp; İlgi Alanları</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Card 1: Savunma Sanayii & İHA -->
+        <article class="rounded-2xl bg-card border border-borderSlate hover:border-amberAccent/50 transition-colors p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div>
+            <div class="w-10 h-10 rounded-lg bg-navy border border-borderSlate flex items-center justify-center text-amberAccent mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="3 11 22 2 13 21 11 13 3 11" />
+              </svg>
+            </div>
+            <h3 data-i18n="exp_uav_title" class="text-lg font-bold text-ink">Savunma Sanayii &amp; İHA</h3>
+            <p data-i18n="exp_uav_desc" class="mt-2.5 text-sm text-muted leading-relaxed">
+              Döner kanat İHA yazılım mimarileri, otonom uçuş sistemleri, görev bilgisayarları ve havacılıkta yapay zeka uygulamaları.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-borderSlate">
+            <span data-i18n="exp_uav_t1" class="px-2.5 py-1 rounded-md bg-navy border border-borderSlate text-xs font-medium text-muted">Döner Kanat İHA</span>
+            <span data-i18n="exp_uav_t2" class="px-2.5 py-1 rounded-md bg-navy border border-borderSlate text-xs font-medium text-muted">Otonom Uçuş</span>
+            <span data-i18n="exp_uav_t3" class="px-2.5 py-1 rounded-md bg-navy border border-borderSlate text-xs font-medium text-muted">Görev Bilgisayarları</span>
+            <span data-i18n="exp_uav_t4" class="px-2.5 py-1 rounded-md bg-navy border border-borderSlate text-xs font-medium text-muted">Havacılıkta Yapay Zeka</span>
+          </div>
+        </article>
+
+        <!-- Card 2: Siber Güvenlik & Bug Bounty -->
+        <article class="rounded-2xl bg-card border border-borderSlate hover:border-skyAccent/50 transition-colors p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div>
+            <div class="w-10 h-10 rounded-lg bg-navy border border-borderSlate flex items-center justify-center text-skyAccent mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </div>
+            <h3 data-i18n="exp_sec_title" class="text-lg font-bold text-ink">Siber Güvenlik &amp; Bug Bounty</h3>
+            <p data-i18n="exp_sec_desc" class="mt-2.5 text-sm text-muted leading-relaxed">
+              Aktif zafiyet araştırmaları, web ve sistem güvenliği analizleri, sızma testleri ve güvenli yazılım geliştirme pratikleri.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-borderSlate">
+            <span data-i18n="exp_sec_t1" class="px-2.5 py-1 rounded-md bg-navy border border-borderSlate text-xs font-medium text-muted">Bug Bounty</span>
+            <span data-i18n="exp_sec_t2" class="px-2.5 py-1 rounded-md bg-navy border border-borderSlate text-xs font-medium text-muted">Zafiyet Analizi</span>
+            <span data-i18n="exp_sec_t3" class="px-2.5 py-1 rounded-md bg-navy border border-borderSlate text-xs font-medium text-muted">Sızma Testi</span>
+            <span data-i18n="exp_sec_t4" class="px-2.5 py-1 rounded-md bg-navy border border-borderSlate text-xs font-medium text-muted">Güvenli Kod</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. PROJECTS & ACTIVE WORK (PROJELER & AKTİF ÇALIŞMALAR)
+    ========================================================= -->
+    <section id="projeler" class="scroll-mt-24">
+      <div class="flex items-center gap-2.5 pb-3.5 border-b border-borderSlate mb-6">
+        <svg class="w-5 h-5 text-skyAccent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+        </svg>
+        <h2 data-i18n="projects_heading" class="text-xl sm:text-2xl font-bold text-ink tracking-tight">Projeler &amp; Aktif Çalışmalar</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Project 1 -->
+        <article class="rounded-2xl bg-card border border-borderSlate hover:border-amberAccent/50 transition-colors p-6 flex flex-col justify-between gap-5">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span data-i18n="proj1_badge" class="px-2.5 py-1 rounded-md bg-amberAccent/10 border border-amberAccent/25 text-amberAccent text-xs font-semibold">TEKNOFEST • Aktif</span>
+              <span class="text-xs font-medium text-slate-500">01</span>
+            </div>
+            <h3 data-i18n="proj1_title" class="text-base sm:text-lg font-bold text-ink leading-snug">
+              TEKNOFEST İHA Kategorisi — Döner Kanat İHA
+            </h3>
+            <p data-i18n="proj1_role" class="text-xs font-semibold text-amberAccent mt-1">
+              Yazılım Kısım Kaptanı
+            </p>
+            <p data-i18n="proj1_desc" class="mt-3 text-sm text-muted leading-relaxed">
+              Döner kanat insansız hava aracı projesinde otonom görev planlama, uçuş kontrol ve telemetri haberleşmesi ile yer kontrol istasyonu yazılımlarının geliştirilmesine liderlik ediyorum.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-3.5 border-t border-borderSlate">
+            <span data-i18n="proj1_t1" class="px-2 py-0.5 rounded bg-navy border border-borderSlate text-xs text-muted">Görev Planlama</span>
+            <span data-i18n="proj1_t2" class="px-2 py-0.5 rounded bg-navy border border-borderSlate text-xs text-muted">Telemetri</span>
+            <span data-i18n="proj1_t3" class="px-2 py-0.5 rounded bg-navy border border-borderSlate text-xs text-muted">Yer Kontrol</span>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="rounded-2xl bg-card border border-borderSlate hover:border-amberAccent/50 transition-colors p-6 flex flex-col justify-between gap-5">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span data-i18n="proj2_badge" class="px-2.5 py-1 rounded-md bg-amberAccent/10 border border-amberAccent/25 text-amberAccent text-xs font-semibold">TEKNOFEST • Liderlik</span>
+              <span class="text-xs font-medium text-slate-500">02</span>
+            </div>
+            <h3 data-i18n="proj2_title" class="text-base sm:text-lg font-bold text-ink leading-snug">
+              TEKNOFEST Havacılıkta Yapay Zeka
+            </h3>
+            <p data-i18n="proj2_role" class="text-xs font-semibold text-amberAccent mt-1">
+              Takım Kaptanı
+            </p>
+            <p data-i18n="proj2_desc" class="mt-3 text-sm text-muted leading-relaxed">
+              Hava araçlarında gerçek zamanlı görüntü işleme, nesne tespiti ve otonom karar destek sistemleri üzerine çalışan takımın teknik yol haritasını, geliştirme süreçlerini ve koordinasyonunu yönetiyorum.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-3.5 border-t border-borderSlate">
+            <span data-i18n="proj2_t1" class="px-2 py-0.5 rounded bg-navy border border-borderSlate text-xs text-muted">Görüntü İşleme</span>
+            <span data-i18n="proj2_t2" class="px-2 py-0.5 rounded bg-navy border border-borderSlate text-xs text-muted">Nesne Tespiti</span>
+            <span data-i18n="proj2_t3" class="px-2 py-0.5 rounded bg-navy border border-borderSlate text-xs text-muted">Karar Destek</span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="rounded-2xl bg-card border border-borderSlate hover:border-skyAccent/50 transition-colors p-6 flex flex-col justify-between gap-5">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span data-i18n="proj3_badge" class="px-2.5 py-1 rounded-md bg-skyAccent/10 border border-skyAccent/25 text-skyAccent text-xs font-semibold">Siber Güvenlik • Aktif</span>
+              <span class="text-xs font-medium text-slate-500">03</span>
+            </div>
+            <h3 data-i18n="proj3_title" class="text-base sm:text-lg font-bold text-ink leading-snug">
+              Siber Güvenlik &amp; Bug Bounty Araştırmaları
+            </h3>
+            <p data-i18n="proj3_role" class="text-xs font-semibold text-skyAccent mt-1">
+              Bağımsız Güvenlik Araştırmacısı
+            </p>
+            <p data-i18n="proj3_desc" class="mt-3 text-sm text-muted leading-relaxed">
+              Gerçek dünya web uygulamaları ve sistemlerde yetkilendirme ve iş mantığı açıklarının tespiti, sorumlu bildirim (responsible disclosure) raporlaması ve savunma odaklı güvenlik analizleri gerçekleştiriyorum.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-3.5 border-t border-borderSlate">
+            <span data-i18n="proj3_t1" class="px-2 py-0.5 rounded bg-navy border border-borderSlate text-xs text-muted">Bug Bounty</span>
+            <span data-i18n="proj3_t2" class="px-2 py-0.5 rounded bg-navy border border-borderSlate text-xs text-muted">Web Güvenliği</span>
+            <span data-i18n="proj3_t3" class="px-2 py-0.5 rounded bg-navy border border-borderSlate text-xs text-muted">OWASP</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. ORIGINAL ARTICLE SECTION (MAKALELER & YAZILAR — READ-ONLY)
+    ========================================================= -->
+    <section id="makale" class="scroll-mt-24">
+      <div class="flex items-center gap-2.5 pb-3.5 border-b border-borderSlate mb-6">
+        <svg class="w-5 h-5 text-skyAccent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="16" y1="13" x2="8" y2="13" />
+          <line x1="16" y1="17" x2="8" y2="17" />
+        </svg>
+        <h2 data-i18n="articles_heading" class="text-xl sm:text-2xl font-bold text-ink tracking-tight">Makaleler &amp; Yazılar</h2>
+      </div>
+
+      <!-- Articles Grid Container -->
+      <div class="grid grid-cols-1 gap-6">
+        <!-- Featured Original Article Card -->
+        <article class="rounded-2xl bg-card border border-borderSlate hover:border-skyAccent/45 transition-colors p-6 sm:p-8">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-3 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                <span data-i18n="article_badge" class="px-2.5 py-1 rounded-md bg-skyAccent/10 border border-skyAccent/25 text-skyAccent font-semibold">Özgün Makale</span>
+                <span data-i18n="article_meta" class="text-muted">Yazar: Abdulellah Omeroglu • 3 Sayfa • Özgün Makale</span>
+              </div>
+
+              <h3 data-i18n="article_title" class="text-xl sm:text-2xl font-bold text-ink leading-snug">
+                Yapay Zeka Devrinde Siber Güvenliğin Önemi
+              </h3>
+
+              <p data-i18n="article_excerpt" class="text-sm sm:text-base text-muted leading-relaxed">
+                Yapay zekanın keşif ve istismar hızını kökten değiştirdiği, otonom yazılım ve görüntü işleme modellerinin İHA gibi fiziksel platformların karar mekanizmasına girdiği bir dönemde siber güvenlik neden mühendisliğin ayrılmaz temeli hâline geldi? Bug bounty ve havacılık yazılımları kesişiminden 3 sayfalık özgün bir inceleme.
+              </p>
+
+              <!-- 3-Page Outline Preview -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+                <div class="rounded-lg bg-navy border border-borderSlate px-3.5 py-2.5">
+                  <div data-i18n="p1_label" class="text-xs font-semibold text-skyAccent">Sayfa 1</div>
+                  <div data-i18n="p1_summary" class="text-xs text-muted mt-0.5">Hız ve Ölçek Değişimi: Bug Bounty Gözlemleri</div>
+                </div>
+                <div class="rounded-lg bg-navy border border-borderSlate px-3.5 py-2.5">
+                  <div data-i18n="p2_label" class="text-xs font-semibold text-amberAccent">Sayfa 2</div>
+                  <div data-i18n="p2_summary" class="text-xs text-muted mt-0.5">Kod Fiziksel Dünyaya Dokunduğunda: İHA &amp; Yapay Zeka</div>
+                </div>
+                <div class="rounded-lg bg-navy border border-borderSlate px-3.5 py-2.5">
+                  <div data-i18n="p3_label" class="text-xs font-semibold text-skyAccent">Sayfa 3</div>
+                  <div data-i18n="p3_summary" class="text-xs text-muted mt-0.5">Otomasyonun Ötesinde İnsan Mühendislik Muhakemesi</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Read-Only Action Button -->
+            <div class="shrink-0">
+              <button
+                id="open-article-btn"
+                type="button"
+                class="w-full lg:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-skyAccent text-navy font-semibold text-sm hover:bg-sky-300 transition-colors cursor-pointer"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+                <span data-i18n="btn_read_article">Makaleyi Oku</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- =======================================================
+             YENİ MAKALE KARTI EKLEME ALANI (MANUEL KOD GÜNCELLEMESİ)
+             İleride yeni bir makale eklemek istediğinde yukarıdaki
+             <article> bloğunu kopyalayıp doğrudan buraya yapıştırabilir,
+             başlık/özet metinlerini güncelleyebilirsin.
+        ======================================================= -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. ROLES & CLUBS SECTION (GÖREVLERİM & KULÜPLER)
+    ========================================================= -->
+    <section id="gorevler" class="scroll-mt-24">
+      <div class="flex items-center gap-2.5 pb-3.5 border-b border-borderSlate mb-6">
+        <svg class="w-5 h-5 text-skyAccent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        <h2 data-i18n="roles_heading" class="text-xl sm:text-2xl font-bold text-ink tracking-tight">Görevlerim &amp; Kulüpler</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Club Card 1: KTÜ Kızılelma Teknoloji Kulübü -->
+        <article class="rounded-2xl bg-card border border-borderSlate hover:border-amberAccent/50 transition-colors p-6 sm:p-7 flex flex-col justify-between gap-4">
+          <div>
+            <h3 data-i18n="club1_name" class="text-lg sm:text-xl font-bold text-ink leading-snug">
+              KTÜ Kızılelma Teknoloji Kulübü
+            </h3>
+            <p data-i18n="club1_sub" class="text-xs sm:text-sm text-muted mt-1">
+              Döner Kanat İHA — Yazılım Kısım Kaptanı
+            </p>
+          </div>
+
+          <!-- Two Clean Side-by-Side Badges (Minimal geometric dot + crisp typography) -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-amberAccent/10 border border-amberAccent/30 text-amberAccent font-semibold text-xs sm:text-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-amberAccent shrink-0"></span>
+              <span data-i18n="club1_role1">Takım Kaptanı</span>
+            </span>
+
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-skyAccent/10 border border-skyAccent/30 text-skyAccent font-semibold text-xs sm:text-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-skyAccent shrink-0"></span>
+              <span data-i18n="club1_role2">Havacılıkta Yapay Zeka Takım Kaptanı</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Club Card 2: KTÜ Siber Güvenlik Kulübü -->
+        <article class="rounded-2xl bg-card border border-borderSlate hover:border-skyAccent/50 transition-colors p-6 sm:p-7 flex flex-col justify-between gap-4">
+          <div>
+            <h3 data-i18n="club2_name" class="text-lg sm:text-xl font-bold text-ink leading-snug">
+              KTÜ Siber Güvenlik Kulübü
+            </h3>
+            <p data-i18n="club2_sub" class="text-xs sm:text-sm text-muted mt-1">
+              Siber Güvenlik Farkındalığı ve Teknik Topluluk Çalışmaları
+            </p>
+          </div>
+
+          <!-- Clean Badge -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-skyAccent/10 border border-skyAccent/30 text-skyAccent font-semibold text-xs sm:text-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-skyAccent shrink-0"></span>
+              <span data-i18n="club2_role">Yönetim Kurulu Üyesi</span>
+            </span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. CONTACT & LINKS SECTION (İLETİŞİM & BAĞLANTILAR — STATIC)
+    ========================================================= -->
+    <section id="iletisim" class="scroll-mt-24">
+      <div class="flex items-center gap-2.5 pb-3.5 border-b border-borderSlate mb-6">
+        <svg class="w-5 h-5 text-skyAccent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+        </svg>
+        <h2 data-i18n="contact_heading" class="text-xl sm:text-2xl font-bold text-ink tracking-tight">İletişim &amp; Bağlantılar</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- LinkedIn Static Card -->
+        <!-- BURAYA LINKEDIN LINKINI YAZ: href="https://linkedin.com/in/..." -->
+        <a
+          href="#iletisim"
+          aria-label="LinkedIn"
+          class="rounded-2xl bg-card border border-borderSlate hover:border-skyAccent/50 transition-colors p-6 flex items-center gap-4 group"
+        >
+          <div class="w-11 h-11 shrink-0 rounded-xl bg-navy border border-borderSlate flex items-center justify-center text-skyAccent">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+              <rect x="2" y="9" width="4" height="12" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-sm sm:text-base font-semibold text-ink group-hover:text-skyAccent transition-colors">LinkedIn</div>
+            <div data-i18n="contact_linkedin_text" class="text-xs sm:text-sm text-muted truncate mt-0.5">
+              Bağlantı eklenecek
+            </div>
+          </div>
+        </a>
+
+        <!-- Email Static Card -->
+        <!-- BURAYA E-POSTA ADRESINI YAZ: href="mailto:..." -->
+        <a
+          href="#iletisim"
+          aria-label="Email"
+          class="rounded-2xl bg-card border border-borderSlate hover:border-skyAccent/50 transition-colors p-6 flex items-center gap-4 group"
+        >
+          <div class="w-11 h-11 shrink-0 rounded-xl bg-navy border border-borderSlate flex items-center justify-center text-skyAccent">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div data-i18n="contact_email_label" class="text-sm sm:text-base font-semibold text-ink group-hover:text-skyAccent transition-colors">E-posta</div>
+            <div data-i18n="contact_email_text" class="text-xs sm:text-sm text-muted truncate mt-0.5">
+              E-posta eklenecek
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================= -->
+  <footer class="border-t border-borderSlate bg-navy mt-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-muted">
+      <p>© 2026 Abdulellah Omeroglu</p>
+      <a href="#top" class="inline-flex items-center gap-1.5 text-muted hover:text-skyAccent transition-colors">
+        <span data-i18n="footer_top">Yukarı Dön</span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="19" x2="12" y2="5" />
+          <polyline points="5 12 12 5 19 12" />
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       DISTRACTION-FREE READ-ONLY 3-PAGE ARTICLE READER MODAL
+  ========================================================= -->
+  <div
+    id="article-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reader-modal-title"
+  >
+    <div class="w-full max-w-4xl max-h-[92vh] bg-card border border-borderSlate rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <!-- Reader Header (Clean, Read-Only: No Download / Print Buttons) -->
+      <div class="px-5 sm:px-6 py-4 border-b border-borderSlate bg-navy flex items-center justify-between gap-4">
+        <div class="min-w-0">
+          <div data-i18n="reader_kicker" class="text-xs font-medium text-skyAccent">Özgün Makale • 3 Sayfa</div>
+          <h3 id="reader-modal-title" data-i18n="article_title" class="text-base sm:text-lg font-bold text-ink truncate mt-0.5">
+            Yapay Zeka Devrinde Siber Güvenliğin Önemi
+          </h3>
+        </div>
+
+        <button
+          id="close-article-modal"
+          type="button"
+          class="p-2 rounded-lg bg-card border border-borderSlate text-muted hover:text-ink hover:border-slate-600 transition-colors cursor-pointer shrink-0"
+          aria-label="Close Reader"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Visual Pagination Bar (Page 1 / Page 2 / Page 3 / All Pages) -->
+      <div class="px-5 sm:px-6 py-3 border-b border-borderSlate bg-card flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-page-tab="0" class="page-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer">
+            <span data-i18n="tab_p1">Sayfa 1</span>
+          </button>
+          <button type="button" data-page-tab="1" class="page-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer">
+            <span data-i18n="tab_p2">Sayfa 2</span>
+          </button>
+          <button type="button" data-page-tab="2" class="page-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer">
+            <span data-i18n="tab_p3">Sayfa 3</span>
+          </button>
+        </div>
+
+        <div id="reader-page-indicator" class="text-xs font-medium text-muted">1 / 3</div>
+      </div>
+
+      <!-- Scrollable Article Page Container -->
+      <div id="reader-content-scroll" class="flex-1 overflow-y-auto p-4 sm:p-8 bg-navy/70">
+        <div id="reader-page-mount" class="max-w-3xl mx-auto">
+          <!-- Rendered cleanly by JS for the active page & language -->
+        </div>
+      </div>
+
+      <!-- Bottom Page Navigation (Prev / Next) -->
+      <div class="px-5 sm:px-6 py-3.5 border-t border-borderSlate bg-navy flex items-center justify-between gap-3">
+        <button
+          id="reader-prev-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-card border border-borderSlate text-xs sm:text-sm font-medium text-ink hover:border-skyAccent/60 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          <span data-i18n="btn_prev_page">Önceki Sayfa</span>
+        </button>
+
+        <button
+          id="reader-next-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-card border border-borderSlate text-xs sm:text-sm font-medium text-ink hover:border-skyAccent/60 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+        >
+          <span data-i18n="btn_next_page">Sonraki Sayfa</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: FULL TR/EN SWITCHING & 3-PAGE ARTICLE READER
+  ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------
+         1. COMPLETE UI TRANSLATION DICTIONARY (TR / EN)
+      ------------------------------------------------------- */
+      const I18N = {
+        tr: {
+          page_title: 'Abdulellah Omeroglu | Siber Güvenlik & İHA Sistemleri',
+          lang_btn: 'For English',
+          nav_about: 'Hakkımda',
+          nav_expertise: 'Uzmanlık',
+          nav_projects: 'Projeler',
+          nav_article: 'Makale',
+          nav_roles: 'Görevler',
+          nav_contact: 'İletişim',
+
+          hero_badge: 'KTÜ Yazılım Mühendisliği — 2. Sınıf',
+          hero_subtitle: 'Siber Güvenlik & İnsansız Hava Aracı Sistemleri',
+          hero_bio: 'Karadeniz Teknik Üniversitesi (KTÜ) Yazılım Mühendisliği 2. sınıf öğrencisiyim. Siber güvenlik alanında aktif olarak <strong class="text-ink font-semibold">Bug Bounty</strong> zafiyet araştırmaları yürütüyorum. Aynı zamanda TEKNOFEST İnsansız Hava Araçları kategorisinde <strong class="text-ink font-semibold">Döner Kanat İHA Yazılım Kısım Kaptanı</strong> ve <strong class="text-ink font-semibold">Havacılıkta Yapay Zeka Takım Kaptanı</strong> olarak otonom yazılım geliştirme ve takım yönetimi çalışmalarımı sürdürüyorum.',
+          hl1_kicker: 'Siber Güvenlik',
+          hl1_title: 'Bug Bounty Araştırmacısı',
+          hl2_kicker: 'TEKNOFEST İHA',
+          hl2_title: 'Döner Kanat İHA Yazılım Kısım Kaptanı',
+          hl3_kicker: 'TEKNOFEST Yapay Zeka',
+          hl3_title: 'Havacılıkta Yapay Zeka Takım Kaptanı',
+
+          expertise_heading: 'Uzmanlık & İlgi Alanları',
+          exp_uav_title: 'Savunma Sanayii & İHA',
+          exp_uav_desc: 'Döner kanat İHA yazılım mimarileri, otonom uçuş sistemleri, görev bilgisayarları ve havacılıkta yapay zeka uygulamaları.',
+          exp_uav_t1: 'Döner Kanat İHA',
+          exp_uav_t2: 'Otonom Uçuş',
+          exp_uav_t3: 'Görev Bilgisayarları',
+          exp_uav_t4: 'Havacılıkta Yapay Zeka',
+
+          exp_sec_title: 'Siber Güvenlik & Bug Bounty',
+          exp_sec_desc: 'Aktif zafiyet araştırmaları, web ve sistem güvenliği analizleri, sızma testleri ve güvenli yazılım geliştirme pratikleri.',
+          exp_sec_t1: 'Bug Bounty',
+          exp_sec_t2: 'Zafiyet Analizi',
+          exp_sec_t3: 'Sızma Testi',
+          exp_sec_t4: 'Güvenli Kod',
+
+          projects_heading: 'Projeler & Aktif Çalışmalar',
+          proj1_badge: 'TEKNOFEST • Aktif',
+          proj1_title: 'TEKNOFEST İHA Kategorisi — Döner Kanat İHA',
+          proj1_role: 'Yazılım Kısım Kaptanı',
+          proj1_desc: 'Döner kanat insansız hava aracı projesinde otonom görev planlama, uçuş kontrol ve telemetri haberleşmesi ile yer kontrol istasyonu yazılımlarının geliştirilmesine liderlik ediyorum.',
+          proj1_t1: 'Görev Planlama',
+          proj1_t2: 'Telemetri',
+          proj1_t3: 'Yer Kontrol',
+
+          proj2_badge: 'TEKNOFEST • Liderlik',
+          proj2_title: 'TEKNOFEST Havacılıkta Yapay Zeka',
+          proj2_role: 'Takım Kaptanı',
+          proj2_desc: 'Hava araçlarında gerçek zamanlı görüntü işleme, nesne tespiti ve otonom karar destek sistemleri üzerine çalışan takımın teknik yol haritasını, geliştirme süreçlerini ve koordinasyonunu yönetiyorum.',
+          proj2_t1: 'Görüntü İşleme',
+          proj2_t2: 'Nesne Tespiti',
+          proj2_t3: 'Karar Destek',
+
+          proj3_badge: 'Siber Güvenlik • Aktif',
+          proj3_title: 'Siber Güvenlik & Bug Bounty Araştırmaları',
+          proj3_role: 'Bağımsız Güvenlik Araştırmacısı',
+          proj3_desc: 'Gerçek dünya web uygulamaları ve sistemlerde yetkilendirme ve iş mantığı açıklarının tespiti, sorumlu bildirim (responsible disclosure) raporlaması ve savunma odaklı güvenlik analizleri gerçekleştiriyorum.',
+          proj3_t1: 'Bug Bounty',
+          proj3_t2: 'Web Güvenliği',
+          proj3_t3: 'OWASP',
+
+          articles_heading: 'Makaleler & Yazılar',
+          article_badge: 'Özgün Makale',
+          article_meta: 'Yazar: Abdulellah Omeroglu • 3 Sayfa • Özgün Makale',
+          article_title: 'Yapay Zeka Devrinde Siber Güvenliğin Önemi',
+          article_excerpt: 'Yapay zekanın keşif ve istismar hızını kökten değiştirdiği, otonom yazılım ve görüntü işleme modellerinin İHA gibi fiziksel platformların karar mekanizmasına girdiği bir dönemde siber güvenlik neden mühendisliğin ayrılmaz temeli hâline geldi? Bug bounty ve havacılık yazılımları kesişiminden 3 sayfalık özgün bir inceleme.',
+          p1_label: 'Sayfa 1',
+          p1_summary: 'Hız ve Ölçek Değişimi: Bug Bounty Gözlemleri',
+          p2_label: 'Sayfa 2',
+          p2_summary: 'Kod Fiziksel Dünyaya Dokunduğunda: İHA & Yapay Zeka',
+          p3_label: 'Sayfa 3',
+          p3_summary: 'Otomasyonun Ötesinde İnsan Mühendislik Muhakemesi',
+          btn_read_article: 'Makaleyi Oku',
+
+          roles_heading: 'Görevlerim & Kulüpler',
+          club1_name: 'KTÜ Kızılelma Teknoloji Kulübü',
+          club1_sub: 'Döner Kanat İHA — Yazılım Kısım Kaptanı',
+          club1_role1: 'Takım Kaptanı',
+          club1_role2: 'Havacılıkta Yapay Zeka Takım Kaptanı',
+          club2_name: 'KTÜ Siber Güvenlik Kulübü',
+          club2_sub: 'Siber Güvenlik Farkındalığı ve Teknik Topluluk Çalışmaları',
+          club2_role: 'Yönetim Kurulu Üyesi',
+
+          contact_heading: 'İletişim & Bağlantılar',
+          contact_linkedin_text: 'Bağlantı eklenecek',
+          contact_email_label: 'E-posta',
+          contact_email_text: 'E-posta eklenecek',
+          footer_top: 'Yukarı Dön',
+
+          reader_kicker: 'Özgün Makale • 3 Sayfa',
+          tab_p1: 'Sayfa 1',
+          tab_p2: 'Sayfa 2',
+          tab_p3: 'Sayfa 3',
+          btn_prev_page: 'Önceki Sayfa',
+          btn_next_page: 'Sonraki Sayfa',
+          page_word: 'Sayfa'
+        },
+        en: {
+          page_title: 'Abdulellah Omeroglu | Cybersecurity & UAV Systems',
+          lang_btn: 'Türkçe İçin',
+          nav_about: 'About',
+          nav_expertise: 'Expertise',
+          nav_projects: 'Projects',
+          nav_article: 'Article',
+          nav_roles: 'Roles',
+          nav_contact: 'Contact',
+
+          hero_badge: 'KTU Software Engineering — 2nd Year',
+          hero_subtitle: 'Cybersecurity & Unmanned Aerial Vehicle Systems',
+          hero_bio: 'I am a 2nd-year Software Engineering student at Karadeniz Technical University (KTU). I actively conduct vulnerability research in cybersecurity through <strong class="text-ink font-semibold">Bug Bounty</strong> programs. Alongside my security work, I serve as <strong class="text-ink font-semibold">Software Lead for a Rotary-Wing UAV team</strong> in the TEKNOFEST Unmanned Aerial Vehicles category and as <strong class="text-ink font-semibold">Team Captain in the AI in Aviation</strong> category, leading autonomous software development and team operations.',
+          hl1_kicker: 'Cybersecurity',
+          hl1_title: 'Bug Bounty Researcher',
+          hl2_kicker: 'TEKNOFEST UAV',
+          hl2_title: 'Rotary-Wing UAV Software Lead',
+          hl3_kicker: 'TEKNOFEST AI',
+          hl3_title: 'AI in Aviation Team Captain',
+
+          expertise_heading: 'Expertise & Focus Areas',
+          exp_uav_title: 'Defense Industry & UAV',
+          exp_uav_desc: 'Rotary-wing UAV software architectures, autonomous flight systems, onboard mission computers, and artificial intelligence applications in aviation.',
+          exp_uav_t1: 'Rotary-Wing UAV',
+          exp_uav_t2: 'Autonomous Flight',
+          exp_uav_t3: 'Mission Computers',
+          exp_uav_t4: 'AI in Aviation',
+
+          exp_sec_title: 'Cybersecurity & Bug Bounty',
+          exp_sec_desc: 'Active vulnerability research, web and system security assessments, penetration testing, and secure software development practices.',
+          exp_sec_t1: 'Bug Bounty',
+          exp_sec_t2: 'Vulnerability Analysis',
+          exp_sec_t3: 'Penetration Testing',
+          exp_sec_t4: 'Secure Coding',
+
+          projects_heading: 'Projects & Active Work',
+          proj1_badge: 'TEKNOFEST • Active',
+          proj1_title: 'TEKNOFEST UAV Category — Rotary-Wing UAV',
+          proj1_role: 'Software Sub-Team Lead',
+          proj1_desc: 'Leading autonomous mission planning, flight control and telemetry communications, and ground control station software development for our rotary-wing UAV platform.',
+          proj1_t1: 'Mission Planning',
+          proj1_t2: 'Telemetry',
+          proj1_t3: 'Ground Control',
+
+          proj2_badge: 'TEKNOFEST • Leadership',
+          proj2_title: 'TEKNOFEST AI in Aviation',
+          proj2_role: 'Team Captain',
+          proj2_desc: 'Directing team operations, technical roadmap, and development of real-time aerial computer vision, object detection, and autonomous decision-support systems.',
+          proj2_t1: 'Computer Vision',
+          proj2_t2: 'Object Detection',
+          proj2_t3: 'Decision Support',
+
+          proj3_badge: 'Cybersecurity • Active',
+          proj3_title: 'Cybersecurity & Bug Bounty Research',
+          proj3_role: 'Independent Security Researcher',
+          proj3_desc: 'Discovering and responsibly reporting authorization and business-logic vulnerabilities in real-world web applications and systems, alongside defense-oriented security analysis.',
+          proj3_t1: 'Bug Bounty',
+          proj3_t2: 'Web Security',
+          proj3_t3: 'OWASP',
+
+          articles_heading: 'Articles & Publications',
+          article_badge: 'Original Article',
+          article_meta: 'Author: Abdulellah Omeroglu • 3 Pages • Original Article',
+          article_title: 'The Importance of Cybersecurity in the Age of Artificial Intelligence',
+          article_excerpt: 'When artificial intelligence compresses reconnaissance and exploit development from days into minutes, and autonomous vision models drive physical aircraft decisions, why has cybersecurity become the core discipline of modern engineering? An authentic 3-page essay written from the intersection of bug bounty hunting and aviation software.',
+          p1_label: 'Page 1',
+          p1_summary: 'Speed & Scale: Notes from Real Bug Bounty Scopes',
+          p2_label: 'Page 2',
+          p2_summary: 'When Code Meets the Physical World: UAV & AI Safety',
+          p3_label: 'Page 3',
+          p3_summary: 'Why Human Engineering Judgment Matters More Than Ever',
+          btn_read_article: 'Read Article',
+
+          roles_heading: 'Roles & Student Clubs',
+          club1_name: 'KTU Kizilelma Technology Club',
+          club1_sub: 'Rotary-Wing UAV — Software Sub-Team Lead',
+          club1_role1: 'Team Captain',
+          club1_role2: 'AI in Aviation Team Captain',
+          club2_name: 'KTU Cybersecurity Club',
+          club2_sub: 'Cybersecurity Awareness & Technical Community Initiatives',
+          club2_role: 'Board Member',
+
+          contact_heading: 'Contact & Links',
+          contact_linkedin_text: 'Link coming soon',
+          contact_email_label: 'Email',
+          contact_email_text: 'Email coming soon',
+          footer_top: 'Back to Top',
+
+          reader_kicker: 'Original Article • 3 Pages',
+          tab_p1: 'Page 1',
+          tab_p2: 'Page 2',
+          tab_p3: 'Page 3',
+          btn_prev_page: 'Previous Page',
+          btn_next_page: 'Next Page',
+          page_word: 'Page'
+        }
+      };
+
+      /* -------------------------------------------------------
+         2. FULL 3-PAGE ORIGINAL ESSAY (TURKISH & ENGLISH)
+            ~1200+ words each, authentic first-person voice
+      ------------------------------------------------------- */
+      const ARTICLE = {
+        tr: {
+          title: 'Yapay Zeka Devrinde Siber Güvenliğin Önemi',
+          meta: 'Abdulellah Omeroglu • KTÜ Yazılım Mühendisliği • 2026',
+          abstractLabel: 'Giriş Notu',
+          abstract: 'Bir yanda bug bounty programlarında gerçek sistemlerin sınırlarını test eden, diğer yanda döner kanat İHA ve havacılıkta yapay zeka yazılımları üzerinde çalışan bir yazılım mühendisliği öğrencisi olarak; yapay zekanın güvenlik dengesini nasıl değiştirdiğini ve siber güvenliğin neden artık fiziksel emniyetle doğrudan bağlantılı bir mühendislik disiplini hâline geldiğini üç bölümde ele alıyorum.',
+          pages: [
+            {
+              heading: '1. Saldırı Eşiği Düştüğünde: Bug Bounty Sahasından Gözlemler',
+              paragraphs: [
+                'Gece geç saatlerde bir bug bounty kapsamındaki alt alan adlarını incelerken son bir iki yılda en çok dikkatimi çeken şey, zafiyetlerin isimlerinin değişmesi değil, sahadaki zaman algısının kırılması oldu. Eskiden bir hedef organizasyonun dışa açık yüzeyini haritalamak, unutulmuş test ortamlarını ayıklamak, API uç noktalarındaki parametre davranışlarını çözmek ve buradan tutarlı bir istismar senaryosu çıkarmak ciddi bir sabır, el emeği ve teknik birikim gerektirirdi. Manuel betikler yazılır, hatalı yanıtlar tek tek okunur, bazen günlerce süren taramalar sonunda tek bir mantık açığına ulaşılırdı. Bugün yapay zeka destekli otomasyon bu giriş eşiğini dramatik biçimde aşağı çekti.',
+                'Saldırganların elindeki avantaj artık yalnızca kod yazma hızı değil; ölçek ve bağlam kurma kabiliyeti. Otomatik keşif boru hatlarına bağlanan dil modelleri, yüzlerce farklı uç noktanın döndürdüğü JSON yapılarını, hata mesajlarını ve herkese açık JavaScript paketlerini dakikalar içinde okuyup olağandışı yetki ilişkilerini işaretleyebiliyor. Benzer biçimde oltalama (phishing) senaryoları da eski, bozuk cümleli toplu e-postalardan çıkıp; bir kurumun iç terminolojisini, hiyerarşisini ve güncel projelerini taklit eden, ikna gücü çok yüksek hedefli mesajlara dönüştü. Daha da önemlisi, tek başına düşük riskli görünen iki ya da üç küçük yapılandırma kusurunun birleştirilip kritik bir etkiye dönüştürülmesi —yani istismar zincirleme (exploit chaining)— artık çok daha kısa sürede denenebiliyor.',
+                'Madalyonun geliştirici tarafında ise başka bir sessiz baskı birikiyor. Yazılım ekipleri yapay zeka kod asistanlarıyla hiç olmadığı kadar hızlı özellik çıkarıyor. Derlenen, birim testlerinden geçen ve ekranda tertemiz görünen kod blokları kısa sürede canlı ortama taşınıyor. Fakat bug bounty çalışmalarında sıkça karşılaştığım bir gerçek var: Yapay zekanın ürettiği kod sözdizimi olarak kusursuz görünse bile, uygulamanın gerçek yetkilendirme bağlamını her zaman kavrayamıyor. Bir uç noktada kimlik doğrulaması eksiksiz uygulanırken, hemen yanındaki yardımcı bir rotada nesne sahipliği kontrolü atlanabiliyor ya da hız sınırlandırması (rate limiting) unutulabiliyor. Klasik otomatik tarayıcılar bilinen imzaları aradığı için bu tür sessiz iş mantığı (business logic) açıkları haftalarca görünmeden kalabiliyor.',
+                'Sonuç olarak mücadele alanı, "kimin elinde daha iyi tekil bir betik var" noktasından çıkıp doğrudan hız, kapsam ve mimari dayanıklılık yarışına döndü. Bir servis yayına alındığı anda, eğer temel güvenlik varsayımları daha ilk satırdan kurulmadıysa, "sonraki sürümde düzeltiriz" demek için artık yeterli pencere kalmıyor. Saldırı tarafının otomasyonla kazandığı her dakika, savunma tarafında tasarımdan gelen disiplinle karşılanmak zorunda.'
+              ],
+              note: 'Sayfa 1 / 3 • Saha Gözlemi: Üretim hızı on kat arttığında güvenlik değerlendirmesi aynı hızda derinleşmiyorsa, ortaya çıkan şey yalnızca daha hızlı yazılım değil, hızla büyüyen bir güvenlik borcudur.'
+            },
+            {
+              heading: '2. Kod Fiziksel Dünyaya Dokunduğunda: İHA ve Otonom Sistemlerde Güvenlik',
+              paragraphs: [
+                'Siber güvenlik çoğu kişinin zihninde hâlâ yalnızca veri tabanı sızıntıları, ele geçirilen hesaplar veya kurumsal ağları kilitleyen fidye yazılımlarıyla sınırlı kalıyor. Oysa döner kanat bir İHA için uçuş yazılımı geliştirmeye ve havacılıkta yapay zeka modelleriyle çalışmaya başladığınızda, siber güvenliğin anlamı kökten değişiyor. Ekranda çalışan bir algoritma pervanelere, motor kontrolcülerine, sensörlere ve gökyüzünde hareket eden fiziksel bir gövdeye bağlandığı anda, yazılımdaki her güvenlik açığı doğrudan bir uçuş emniyeti meselesine dönüşür. Burada yanlış verilen bir karar sadece hatalı bir HTTP yanıtı üretmez; görev iptaline, kontrol kaybına ya da fiziksel bir kazaya yol açabilir.',
+                'Otonom hava araçlarında yapay zekanın ağırlığı arttıkça, korumamız gereken yüzey de klasik sunucu güvenliğinin çok ötesine taşınıyor. İlk kritik katman modelin beslendiği veri ve sensör gerçekliğidir. Eğitim veya ince ayar aşamasına sızan küçük, göze çarpmayan veri zehirleme (data poisoning) müdahaleleri, modelin tüm laboratuvar testlerinden yüksek doğrulukla geçmesine rağmen sahada belirli bir görsel veya çevresel tetikleyiciyle karşılaştığında yanlış sınıflandırma yapmasına neden olabilir. Aynı şekilde havadan gerçek zamanlı nesne tespiti veya güvenli iniş alanı analizi yapan bir bilgisayarlı görü modeli, sahaya yerleştirilmiş özel desenli aldatıcı girdilerle (adversarial inputs) yanıltılabilir. İnsan gözünün sıradan bir zemin ya da hafif bir gürültü olarak gördüğü bir desen, modelin hedefi kaybetmesine veya tehlikeli bir yüzeyi güvenli sanmasına yol açabilir.',
+                'İkinci kritik katman ise haberleşme bağı ve telemetri bütünlüğüdür. Yer kontrol istasyonu ile İHA arasındaki komut ve durum paketleri güçlü biçimde doğrulanmıyor, şifrelenmiyor ve tekrar saldırılarına (replay attack) karşı korunmuyorsa, araç üzerindeki yapay zeka modelinin ne kadar yüksek doğrulukla çalıştığının sahada bir anlamı kalmaz. Bir saldırganın görev bilgisayarına doğrudan sızmasına bile gerek yoktur; araya girip sahte konum verisi (GPS spoofing) enjekte etmesi veya telemetri akışını bozması, otonom karar döngüsünü tamamen yanlış yönlendirmeye yetebilir. Bu yüzden uçuş yazılımlarında sensör füzyonu, tutarlılık kontrolleri ve haberleşme koptuğunda devreye giren güvenli geri dönüş (fail-safe) senaryoları yalnızca performans özelliği değil, doğrudan güvenlik mimarisinin parçasıdır.',
+                'Üçüncü ve çoğu zaman gözden kaçan alan ise yazılım tedarik zinciridir (supply chain). Modern bir İHA görev bilgisayarında görüntü işleme kütüphaneleri, haberleşme protokolleri, açık kaynak paketler ve önceden eğitilmiş model ağırlıkları bir arada çalışır. Doğrulanmamış bir bağımlılığa ya da indirilen hazır bir model dosyasına gizlenmiş kötücül bir kod parçası, tüm uçuş yazılımının güvenilirliğini tek seferde zedeleyebilir. Kısacası yapay zeka destekli otonom sistemlerde güvenlik, ne sadece ağ duvarında ne de sadece model katmanında çözülür; sensörden pakete, kütüphaneden karar algoritmasına kadar uçtan uca bir mühendislik bütünlüğü gerektirir.'
+              ],
+              note: 'Sayfa 2 / 3 • Havacılık Perspektifi: Otonom bir hava aracında güvenlik açığı yalnızca bilgi kaybı değildir; doğrudan yönelim, karar ve fiziksel emniyet riskidir.'
+            },
+            {
+              heading: '3. Otomasyonun Ötesinde: İnsan Mühendislik Muhakemesi Neden Hâlâ Belirleyici?',
+              paragraphs: [
+                'Yapay zeka kaynaklı siber tehditler gündeme geldiğinde sık duyduğumuz bir yaklaşım var: "Saldırganlar yapay zeka kullanıyorsa, biz de savunmayı tamamen yapay zekaya bırakalım." İlk bakışta pratik görünen bu fikir, mühendislik gerçekliğiyle yüzleştiğinde tek başına yetersiz kalır. Elbette anomali tespitinde, binlerce günlük (log) kaydı arasından anlamlı korelasyonlar çıkarmada, tehdit istihbaratını özetlemede ve kod inceleme hızını artırmada yapay zeka tabanlı savunma araçları çok büyük bir kaldıraç sağlıyor. Bir analistin saatlerce tarayacağı kayıtları saniyeler içinde önceliklendirmek makinelerin tartışmasız güçlü olduğu bir alan. Ancak savunmayı sorgusuz biçimde başka bir kara kutuya teslim etmek, kör noktayı ortadan kaldırmaz; yalnızca yerini değiştirir.',
+                'Bug bounty sahasında ve yazılım geliştirme süreçlerinde gördüğüm en net gerçek şudur: Sistemleri gerçekten anlayan ve beklenmedik kırılma noktalarını önceden sezen şey, hâlâ sağlam temelli insan mühendislik muhakemesidir. Bir yapay zeka modeli geçmiş verilerden öğrendiği kalıpları harika biçimde tanır, fakat bir ürünün iş kuralındaki ince bir çelişkiyi, iki farklı alt sistemin uç bir durumda nasıl çarpışacağını veya bir uçuş görevinde sensör tutarsızlığı yaşandığında sistemin nasıl kontrollü biçimde güvenli moda geçmesi gerektiğini tasarlamak bilinçli bir mimari sorumluluk gerektirir. Yapay zekayı güçlü bir yardımcı olarak kullanmak başka, onun çıktısına körü körüne güvenmek bambaşka şeylerdir.',
+                'Bu noktada tasarımdan itibaren güvenlik (secure-by-design) anlayışı gerçek bir alışkanlığa dönüşmek zorundadır. Kod yazmaya başlamadan önce şu soruların cevabı net olmalıdır: Bu girdi nereden geliyor ve hangi sınırlar içinde geçerli? Her bileşen yalnızca görevini yapmaya yetecek kadar mı yetkiye sahip (en küçük ayrıcalık ilkesi)? Yapay zeka modeli beklenmedik, bozuk ya da manipüle edilmiş bir veriyle karşılaştığında sistem nasıl bir emniyet mekanizmasına düşüyor? Aynı sorumluluk bilinci siber güvenlik topluluğu için de geçerlidir; bulunan zafiyetlerin sorumlu bildirim (responsible disclosure) ilkeleriyle zamanında raporlanması ve düzeltme süreçlerine yapıcı katkı sunulması, dijital ekosistemin dayanıklılığını doğrudan artırır.',
+                'KTÜ Yazılım Mühendisliği öğrencisi olarak bir yandan bug bounty ile canlı sistemlerin zayıf halkalarını ararken, diğer yandan TEKNOFEST bünyesinde döner kanat İHA yazılımı ve havacılıkta yapay zeka takımlarında kaptanlık sorumluluğu taşırken tek bir ilkenin her alanda ortak olduğunu görüyorum: Hız tek başına mühendislik kalitesi değildir. Yapay zeka devri bize hiç olmadığı kadar hızlı inşa etme, eğitme ve dağıtma gücü verdi. Fakat o sistemlerin gerçek dünyada güvenle ayakta kalmasını, sahada öngörülebilir davranmasını ve kriz anında dağılmamasını sağlayan temel hâlâ disiplinli siber güvenlik yaklaşımıdır. Güvenliği sonradan eklenen bir yama değil, en baştan kurulan bir omurga olarak gören mühendisler geleceğin gerçekten güvenilir teknolojilerini inşa edecektir.'
+              ],
+              note: 'Sayfa 3 / 3 • Son Söz: Yapay zeka bize daha hızlı üretme kabiliyeti kazandırıyor; siber güvenlik ise ürettiğimiz sistemlere gerçekten güvenebilmenin mühendislik karşılığını veriyor.'
+            }
+          ]
+        },
+        en: {
+          title: 'The Importance of Cybersecurity in the Age of Artificial Intelligence',
+          meta: 'Abdulellah Omeroglu • KTU Software Engineering • 2026',
+          abstractLabel: 'Author Note',
+          abstract: 'Written from the perspective of a software engineering student actively researching vulnerabilities in bug bounty programs while leading rotary-wing UAV software and AI-in-aviation teams, this three-page essay explores how artificial intelligence has altered the balance of cyber defense—and why cybersecurity has become a safety-critical engineering foundation.',
+          pages: [
+            {
+              heading: '1. When the Barrier Drops: Notes from Live Bug Bounty Scopes',
+              paragraphs: [
+                'Spending late nights enumerating subdomains and inspecting production endpoints on live bug bounty scopes, the sharpest shift I have observed over the past couple of years is not a sudden invention of exotic vulnerability classes—it is the collapse of time. Not long ago, mapping an organization’s external attack surface, isolating forgotten staging hosts, understanding undocumented API parameters, and assembling a reliable proof of concept required sustained manual patience. You wrote custom scripts, inspected messy responses line by line, and sometimes worked for days to uncover a single subtle logic flaw. Artificial intelligence has lowered that operational barrier dramatically.',
+                'What attackers have gained is not merely faster scripting, but scale paired with contextual synthesis. Automated reconnaissance pipelines coupled with language models can now ingest large collections of public JavaScript bundles, verbose error responses, and API schemas in minutes, surfacing unusual permission relationships that used to take human reviewers hours to notice. Social engineering has shifted in parallel: crude, poorly phrased mass emails have given way to highly targeted phishing pretexts that mirror internal terminology, organizational structure, and current engineering projects. Equally concerning is how quickly low-severity misconfigurations can now be tested in combination, turning two or three minor oversights into a high-impact exploit chain before a security team even reviews its weekly alerts.',
+                'On the engineering side, a quieter pressure is accumulating at the exact same time. Development teams are shipping features faster than ever with AI coding assistants. Code compiles cleanly, passes unit tests, and looks polished in pull requests. Yet one pattern keeps reappearing in real bug bounty engagements: syntactically tidy code generated at speed often misses the specific authorization context of the surrounding system. One API route enforces strict token validation while an adjacent helper route forgets resource ownership checks or silently drops rate limiting. Because traditional scanners primarily search for known signatures, these subtle business-logic defects can sit unnoticed in production far longer than teams assume.',
+                'The battlefield has therefore moved beyond who possesses a clever standalone script; it is now a contest of speed, coverage, and architectural resilience. Once a service goes live without sound security assumptions built in from the start, the familiar habit of saying "we will harden it in the next sprint" no longer holds up. Every minute saved by offensive automation must be answered with disciplined engineering on the defensive side.'
+              ],
+              note: 'Page 1 / 3 • Field Observation: When code output multiplies tenfold without a matching increase in threat-modeling discipline, teams do not just ship faster—they accumulate security debt at machine speed.'
+            },
+            {
+              heading: '2. When Code Meets the Physical World: UAV and Autonomous System Safety',
+              paragraphs: [
+                'For many people, cybersecurity still brings to mind leaked databases, stolen user credentials, or ransomware disrupting corporate networks. That framing changes the moment you start writing flight software for a rotary-wing UAV and leading an AI-in-aviation team. Once software controls propellers, flight controllers, onboard sensors, and a physical aircraft operating in the air, every security weakness becomes a direct safety hazard. A faulty decision no longer produces a harmless error screen; it can mean an aborted mission, loss of control, or a physical crash.',
+                'As machine learning models take on larger roles inside autonomous aerial platforms, the attack surface expands well beyond conventional servers and web endpoints. The first critical layer is the integrity of the data and perception pipeline itself. Subtle data poisoning introduced during dataset curation or fine-tuning can leave a model performing cleanly on every laboratory validation metric while silently misbehaving whenever a specific hidden trigger appears in the field. Similarly, real-time aerial computer vision pipelines responsible for object tracking or safe landing-zone assessment face adversarial inputs—carefully crafted visual patterns or surface perturbations that look unremarkable to the human eye yet cause a detector to lose its target or misclassify an unsafe obstacle as clear ground.',
+                'The second critical layer is the communication and telemetry link. If packets exchanged between a ground control station and an aircraft lack proper authentication, encryption, and replay protection, the accuracy of an onboard neural network means very little once the vehicle leaves the ground. An adversary does not even need shell access to the mission computer if they can spoof positioning signals or distort telemetry feeds, feeding a corrupted version of physical reality straight into the autonomous decision loop. For that reason, cross-checking sensor streams, validating command integrity, and implementing deterministic fail-safe behaviors when links degrade are not optional add-ons—they are core elements of flight security architecture.',
+                'A third, frequently underestimated exposure lies in the software supply chain. A modern UAV mission computer brings together computer vision frameworks, telemetry middleware, open-source packages, and pre-trained model weights. A single compromised dependency or tampered weight file can undermine the trustworthiness of the entire flight stack before the first test flight even begins. In autonomous aviation and defense-grade systems, security cannot live solely at the network perimeter or solely inside the AI model; it has to hold end to end, from sensor input and third-party libraries to flight control logic.'
+              ],
+              note: 'Page 2 / 3 • Aviation Perspective: On an autonomous aerial platform, a cyber vulnerability is never just an information leak—it is an immediate operational and physical safety risk.'
+            },
+            {
+              heading: '3. Beyond Automation: Why Human Engineering Judgment Still Decides the Outcome',
+              paragraphs: [
+                'Whenever AI-driven cyber threats come up in discussion, an easy counterargument tends to follow: "If attackers rely on AI, defenders will simply automate defense with AI as well." While appealing on the surface, that mindset falls short in real engineering environments. Defensive AI tools unquestionably bring major leverage—correlating noisy logs, prioritizing thousands of alerts, summarizing threat intelligence, and assisting with continuous code review. Sorting massive telemetry volumes in seconds is something machines do far better than tired human eyes. Still, handing security judgment over to another black box does not eliminate blind spots; it merely relocates them.',
+                'What both bug bounty hunting and UAV software leadership have made clear to me is that human engineering judgment remains irreplaceable. Models recognize patterns drawn from past data remarkably well, but spotting a subtle contradiction between business rules, anticipating how two independently built subsystems might interact under stress, or designing how an aircraft should degrade gracefully when sensors disagree requires deliberate architectural reasoning. Using AI as a sharp analytical tool is productive; trusting its output without verification is a liability.',
+                'That reality makes secure-by-design thinking a daily engineering habit rather than a pre-release formality. Before writing code or training a model, engineers need clear answers to fundamental questions: Where does this input originate, and how is it validated? Does every module operate under the principle of least privilege? If an onboard AI model receives corrupted, out-of-distribution, or hostile input, what deterministic safety boundary catches the failure? The same sense of responsibility extends to the broader security community, where ethical research and responsible vulnerability disclosure help close real-world gaps before they can be abused.',
+                'As a second-year Software Engineering student at KTU splitting my time between testing real systems through bug bounty research and captaining TEKNOFEST rotary-wing UAV software and AI-in-aviation initiatives, I see the same principle holding true across both worlds: speed alone is never a substitute for sound engineering. The age of artificial intelligence has given us extraordinary capacity to build, train, and deploy faster than before. Yet what allows those systems to hold up under pressure, behave predictably in the field, and earn real trust is still a disciplined foundation in cybersecurity. The engineers who treat security as the structure itself—not a patch bolted on at the end—are the ones who will build technologies worthy of the future.'
+              ],
+              note: 'Page 3 / 3 • Closing Thought: Artificial intelligence gives us the velocity to build faster than ever; cybersecurity provides the engineering discipline required to trust what we build.'
+            }
+          ]
+        }
+      };
+
+      /* -------------------------------------------------------
+         3. IN-MEMORY STATE (NO LOCALSTORAGE EDITING LOGIC)
+      ------------------------------------------------------- */
+      let currentLang = 'tr';
+      let currentArticlePage = 0;
+
+      /* -------------------------------------------------------
+         4. LANGUAGE APPLICATION ENGINE (TR <-> EN)
+      ------------------------------------------------------- */
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+
+        const dict = I18N[lang];
+        document.title = dict.page_title;
+
+        const langLabel = document.getElementById('lang-toggle-label');
+        if (langLabel) langLabel.textContent = dict.lang_btn;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+          }
+        });
+
+        renderArticlePage(currentArticlePage);
+      }
+
+      /* -------------------------------------------------------
+         5. READ-ONLY 3-PAGE ARTICLE READER RENDERER
+      ------------------------------------------------------- */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderArticlePage(pageIndex) {
+        const art = ARTICLE[currentLang];
+        const dict = I18N[currentLang];
+        const totalPages = art.pages.length;
+
+        if (pageIndex < 0) pageIndex = 0;
+        if (pageIndex >= totalPages) pageIndex = totalPages - 1;
+        currentArticlePage = pageIndex;
+
+        const page = art.pages[pageIndex];
+        const mount = document.getElementById('reader-page-mount');
+        const indicator = document.getElementById('reader-page-indicator');
+        const prevBtn = document.getElementById('reader-prev-btn');
+        const nextBtn = document.getElementById('reader-next-btn');
+
+        if (indicator) {
+          indicator.textContent = dict.page_word + ' ' + (pageIndex + 1) + ' / ' + totalPages;
+        }
+
+        if (prevBtn) prevBtn.disabled = pageIndex === 0;
+        if (nextBtn) nextBtn.disabled = pageIndex === totalPages - 1;
+
+        // Highlight active page tab
+        document.querySelectorAll('.page-tab-btn').forEach((btn) => {
+          const idx = Number(btn.getAttribute('data-page-tab'));
+          if (idx === pageIndex) {
+            btn.classList.remove('bg-navy', 'border-borderSlate', 'text-muted', 'hover:text-ink');
+            btn.classList.add('bg-skyAccent/15', 'border-skyAccent/50', 'text-skyAccent');
+          } else {
+            btn.classList.remove('bg-skyAccent/15', 'border-skyAccent/50', 'text-skyAccent');
+            btn.classList.add('bg-navy', 'border-borderSlate', 'text-muted', 'hover:text-ink');
+          }
+        });
+
+        if (!mount) return;
+
+        const isFirstPage = pageIndex === 0;
+        mount.innerHTML = `
+          <article class="rounded-2xl bg-card border border-borderSlate p-6 sm:p-10 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-borderSlate text-xs text-muted">
+              <span>${escapeHtml(art.meta)}</span>
+              <span class="font-semibold text-skyAccent">${escapeHtml(dict.page_word)} ${pageIndex + 1} / ${totalPages}</span>
+            </div>
+
+            ${isFirstPage ? `
+              <header class="space-y-4">
+                <h1 class="text-2xl sm:text-3xl font-bold text-ink leading-tight">${escapeHtml(art.title)}</h1>
+                <div class="rounded-xl bg-navy border border-borderSlate p-4 sm:p-5">
+                  <div class="text-xs font-semibold text-skyAccent mb-1.5">${escapeHtml(art.abstractLabel)}</div>
+                  <p class="text-xs sm:text-sm text-muted leading-relaxed">${escapeHtml(art.abstract)}</p>
+                </div>
+              </header>
+            ` : ''}
+
+            <h2 class="text-lg sm:text-xl font-bold text-ink leading-snug pt-1">
+              ${escapeHtml(page.heading)}
+            </h2>
+
+            <div class="space-y-4 text-sm sm:text-[15.5px] text-slate-300 leading-relaxed">
+              ${page.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+            </div>
+
+            <blockquote class="rounded-xl bg-navy border-l-2 border-skyAccent px-4 py-3.5 text-xs sm:text-sm text-muted leading-relaxed">
+              ${escapeHtml(page.note)}
+            </blockquote>
+          </article>
+        `;
+
+        const scrollBox = document.getElementById('reader-content-scroll');
+        if (scrollBox) scrollBox.scrollTop = 0;
+      }
+
+      /* -------------------------------------------------------
+         6. MODAL OPEN / CLOSE & EVENT LISTENERS
+      ------------------------------------------------------- */
+      function openArticleModal() {
+        const modal = document.getElementById('article-modal');
+        if (!modal) return;
+        renderArticlePage(0);
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeArticleModal() {
+        const modal = document.getElementById('article-modal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        applyLanguage('tr');
+
+        // Language toggle
+        document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+          applyLanguage(currentLang === 'tr' ? 'en' : 'tr');
+        });
+
+        // Mobile navigation toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        // Article reader modal controls
+        document.getElementById('open-article-btn').addEventListener('click', openArticleModal);
+        document.getElementById('close-article-modal').addEventListener('click', closeArticleModal);
+
+        document.querySelectorAll('.page-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            renderArticlePage(Number(btn.getAttribute('data-page-tab')));
+          });
+        });
+
+        document.getElementById('reader-prev-btn').addEventListener('click', () => {
+          renderArticlePage(currentArticlePage - 1);
+        });
+
+        document.getElementById('reader-next-btn').addEventListener('click', () => {
+          renderArticlePage(currentArticlePage + 1);
+        });
+
+        // Close modal on backdrop click or Escape key
+        const modal = document.getElementById('article-modal');
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeArticleModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeArticleModal();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
